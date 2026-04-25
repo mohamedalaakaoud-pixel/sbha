@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سبحة الحرمين الإلكترونية</title>
+  <style>
+    :root {
+      --soft-green: #e9f5ed;
+      --deep-green: #2d5a43;
+      --gold: #c5a059;
+      --white-silk: #fdfcf9;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background-color: var(--soft-green);
+      background-image: url('https://www.transparenttextures.com/patterns/arabesque.png'); /* زخرفة إسلامية خفيفة */
+      color: var(--deep-green);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      padding: 30px 0;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: var(--deep-green);
+      margin: 0;
+      font-weight: bold;
+    }
+
+    .harman-images {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      padding: 0 10px;
+    }
+
+    .harman-images img {
+      width: 160px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 15px;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .container {
+      background: var(--white-silk);
+      padding: 30px;
+      border-radius: 30px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    select {
+      padding: 15px;
+      width: 100%;
+      border-radius: 15px;
+      border: 2px solid var(--soft-green);
+      font-size: 16px;
+      background-color: #fff;
+      color: var(--deep-green);
+      margin-bottom: 20px;
+      outline: none;
+    }
+
+    .counter-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid var(--soft-green);
+    }
+
+    .counter {
+      font-size: 80px;
+      color: var(--gold);
+      font-weight: 300;
+      margin: 0;
+    }
+
+    .btn-main {
+      background: var(--deep-green);
+      color: white;
+      font-size: 22px;
+      padding: 20px;
+      width: 120px;
+      height: 120px;
+      border: 8px solid var(--soft-green);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 10px 20px rgba(45, 90, 67, 0.2);
+    }
+
+    .btn-main:active {
+      transform: scale(0.9);
+      background: var(--gold);
+    }
+
+    .reset-link {
+      display: block;
+      margin-top: 20px;
+      color: #999;
+      text-decoration: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .dalil {
+      margin-top: 25px;
+      padding: 15px;
+      background: #f9fbf9;
+      border-radius: 15px;
+      font-style: italic;
+      font-size: 0.9rem;
+      border-right: 4px solid var(--gold);
+    }
+
+    footer {
+      margin: 40px 0;
+      font-size: 14px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>سبحة الحرمين</h1>
+</header>
+
+<div class="harman-images">
+  <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=500" alt="المسجد الحرام">
+  <img src="https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?q=80&w=500" alt="المسجد النبوي">
+</div>
+
+<div class="container">
+  <select id="zikrSelect" onchange="updateDalil()">
+    <option value="subhanallah">سبحان الله</option>
+    <option value="alhamdulillah">الحمد لله</option>
+    <option value="allahuakbar">الله أكبر</option>
+    <option value="la_ilaha">لا إله إلا الله</option>
+    <option value="salat">اللهم صلِّ على محمد</option>
+    <option value="asteghfare">أستغفر الله</option>
+  </select>
+
+  <div class="counter-box">
+    <div class="counter" id="count">0</div>
+  </div>
+
+  <button class="btn-main" onclick="tasbeeh()">تسبيح</button>
+  
+  <span class="reset-link" onclick="reset()">إعادة العداد</span>
+
+  <div class="dalil" id="dalil">
+    قال ﷺ: «سبحان الله والحمد لله والله أكبر، أحبُّ الكلام إلى الله»
+  </div>
+</div>
+
+<footer>
+  زيّن يومك بذكر الله 🌿
+</footer>
+
+<audio id="audio" src="https://www.soundjay.com/buttons/sounds/button-30.mp3"></audio>
+
+<script>
+let counter = 0;
+
+function tasbeeh() {
+  counter++;
+  document.getElementById('count').innerText = counter;
+  
+  if (navigator.vibrate) {
+    navigator.vibrate(40);
+  }
+
+  if (counter % 33 === 0) {
+    document.getElementById('audio').play();
+  }
+}
+
+function reset() {
+  if(confirm("تصفير العداد؟")) {
+    counter = 0;
+    document.getElementById('count').innerText = 0;
+  }
+}
+
+function updateDalil() {
+  const dalilText = {
+    subhanallah: "قال ﷺ: كلمتان خفيفتان على اللسان ثقيلتان في الميزان: سبحان الله وبحمده..",
+    alhamdulillah: "قال ﷺ: والحمد لله تملأ الميزان (مسلم)",
+    allahuakbar: "قال ﷺ: الله أكبر تملأ ما بين السماء والأرض",
+    la_ilaha: "قال ﷺ: أفضل الذكر لا إله إلا الله",
+    salat: "قال ﷺ: من صلى عليّ صلاةً صلى الله عليه بها عشرًا",
+    asteghfare: "قال ﷺ: طوبى لمن وجد في صحيفته استغفاراً كثيراً"
+  };
+  const val = document.getElementById('zikrSelect').value;
+  document.getElementById('dalil').innerText = dalilText[val];
+}
+</script>
+
+</body>
+</html>
